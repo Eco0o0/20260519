@@ -2,150 +2,256 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的個人網站</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+
+  <!-- 字體 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+TC:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
     }
 
-    body {
-      font-family: "Noto Sans TC", sans-serif;
-      background: #f5f7fa;
-      color: #333;
-      line-height: 1.8;
+    body{
+      background:#f4f1ea;
+      color:#4f4a44;
+      font-family:"Noto Serif TC", serif;
+      overflow-x:hidden;
     }
 
-    .container {
-      max-width: 900px;
-      margin: 50px auto;
-      background: white;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+    /* Hero 區 */
+
+    .hero{
+      height:100vh;
+      position:relative;
+      overflow:hidden;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #4f8cff, #6fc3ff);
-      color: white;
-      text-align: center;
-      padding: 50px 20px;
+    .hero img.bg{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      filter:brightness(0.82);
     }
 
-    .hero img {
-      width: 180px;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 50%;
-      border: 5px solid white;
-      margin-bottom: 20px;
+    .overlay{
+      position:absolute;
+      inset:0;
+      background:rgba(0,0,0,0.18);
     }
 
-    .hero h1 {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
+    .hero-content{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      text-align:center;
+      color:white;
+      width:90%;
     }
 
-    .hero p {
-      font-size: 1.1rem;
-      opacity: 0.95;
+    .hero-content h1{
+      font-family:"Cormorant Garamond", serif;
+      font-size:5rem;
+      font-weight:500;
+      letter-spacing:2px;
+      margin-bottom:12px;
     }
 
-    .content {
-      padding: 40px 30px;
+    .hero-content p{
+      font-size:1.1rem;
+      letter-spacing:3px;
+      opacity:0.92;
     }
 
-    .section {
-      margin-bottom: 40px;
+    /* 主內容 */
+
+    .container{
+      max-width:900px;
+      margin:auto;
+      padding:100px 25px;
     }
 
-    .section h2 {
-      margin-bottom: 15px;
-      color: #4f8cff;
-      font-size: 1.5rem;
+    .section{
+      margin-bottom:120px;
     }
 
-    .button {
-      display: inline-block;
-      padding: 12px 24px;
-      background: #4f8cff;
-      color: white;
-      text-decoration: none;
-      border-radius: 8px;
-      transition: 0.3s;
+    .section-title{
+      font-family:"Cormorant Garamond", serif;
+      font-size:2.5rem;
+      margin-bottom:30px;
+      color:#6d685f;
     }
 
-    .button:hover {
-      background: #3576e6;
+    .about{
+      display:grid;
+      grid-template-columns:300px 1fr;
+      gap:50px;
+      align-items:center;
     }
 
-    footer {
-      text-align: center;
-      padding: 20px;
-      background: #f0f2f5;
-      color: #666;
-      font-size: 0.9rem;
+    .about img{
+      width:100%;
+      border-radius:8px;
+      object-fit:cover;
+      box-shadow:0 10px 30px rgba(0,0,0,0.08);
     }
 
-    @media (max-width: 600px) {
-      .hero h1 {
-        font-size: 1.8rem;
+    .about p{
+      line-height:2.2;
+      color:#625d56;
+      font-size:1rem;
+    }
+
+    /* works */
+
+    .works-box{
+      background:white;
+      padding:50px;
+      border-radius:14px;
+      box-shadow:0 12px 40px rgba(0,0,0,0.05);
+      text-align:center;
+    }
+
+    .works-box p{
+      margin-bottom:28px;
+      line-height:2;
+      color:#6d675f;
+    }
+
+    .button{
+      display:inline-block;
+      padding:14px 34px;
+      text-decoration:none;
+      color:white;
+      background:#8a9a7b;
+      border-radius:999px;
+      transition:0.35s;
+      letter-spacing:1px;
+    }
+
+    .button:hover{
+      background:#718164;
+      transform:translateY(-2px);
+    }
+
+    footer{
+      text-align:center;
+      padding:50px 20px;
+      color:#948d84;
+      font-size:0.9rem;
+    }
+
+    /* 手機版 */
+
+    @media(max-width:768px){
+
+      .hero-content h1{
+        font-size:3rem;
       }
 
-      .content {
-        padding: 30px 20px;
+      .about{
+        grid-template-columns:1fr;
+      }
+
+      .container{
+        padding:70px 20px;
+      }
+
+      .works-box{
+        padding:35px 25px;
       }
     }
+
   </style>
 </head>
 
 <body>
 
-  <div class="container">
+  <!-- 首頁大圖 -->
+  <section class="hero">
 
-    <!-- 個人區塊 -->
-    <section class="hero">
-      <!-- 個人照片 -->
-      <img src="me.jpg" alt="我的照片">
+    <!-- 背景圖 -->
+    <!-- 你可以改成自己的封面照 -->
+    <img src="me.jpg" class="bg" alt="cover">
 
-      <h1>你的名字</h1>
-      <p>前端工程師 / 設計師 / 創作者</p>
-    </section>
+    <div class="overlay"></div>
 
-    <div class="content">
-
-      <!-- 自我介紹 -->
-      <section class="section">
-        <h2>關於我</h2>
-        <p>
-          你好，我是你的名字。這裡可以放你的自我介紹、
-          專長、興趣或工作經歷。
-        </p>
-      </section>
-
-      <!-- 作品集 -->
-      <section class="section">
-        <h2>我的作品</h2>
-        <p>
-          點擊下方按鈕即可查看我的作品 PDF。
-        </p>
-
-        <!-- PDF 作品 -->
-        <a class="button" href="work.pdf" target="_blank">
-          查看作品集
-        </a>
-      </section>
-
+    <div class="hero-content">
+      <h1>Your Name</h1>
+      <p>
+        writer ・ creator ・ photographer
+      </p>
     </div>
 
-    <footer>
-      © 2026 你的名字
-    </footer>
+  </section>
+
+  <!-- 內容 -->
+  <div class="container">
+
+    <!-- About -->
+    <section class="section">
+
+      <div class="section-title">
+        About Me
+      </div>
+
+      <div class="about">
+
+        <!-- 個人照片 -->
+        <img src="me.jpg" alt="my photo">
+
+        <div>
+          <p>
+            喜歡風吹過草地的聲音、黃昏的光影與安靜的日常。<br><br>
+
+            我用文字、攝影與設計記錄生活，
+            也把那些柔軟的情緒與靈感，
+            慢慢收藏進作品裡。<br><br>
+
+            歡迎來到我的小小角落。
+          </p>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Works -->
+    <section class="section">
+
+      <div class="section-title">
+        Selected Works
+      </div>
+
+      <div class="works-box">
+
+        <p>
+          這裡收錄了我的個人創作與作品集。<br>
+          點擊下方即可開啟 PDF。
+        </p>
+
+        <!-- PDF -->
+        <a href="work.pdf" target="_blank" class="button">
+          View Portfolio
+        </a>
+
+      </div>
+
+    </section>
 
   </div>
+
+  <footer>
+    © 2026 Your Name
+  </footer>
 
 </body>
 </html>
